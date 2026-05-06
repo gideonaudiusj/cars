@@ -1,0 +1,40 @@
+{% extends 'cars_app/base.html' %}
+{% load static %}
+
+{% block title %}AutoLux - Premium Cars{% endblock %}
+
+{% block content %}
+<h1>Welcome to Our Car Dealership</h1>
+<p>Check out our cars below.</p>
+
+<h2>Available Cars</h2>
+<div style="display: flex; flex-wrap: wrap;">
+    {% for car in cars %}
+    <div class="card" style="width: 300px; margin: 10px;">
+        {% if car.image_urls and car.image_urls.0 %}
+        <img src="{{ car.image_urls.0 }}" alt="{{ car }}" style="width: 100%; height: 200px; object-fit: cover;">
+        {% else %}
+        <img src="{% static 'cars_app/images/car-placeholder.svg' %}" alt="{{ car }}" style="width: 100%; height: 200px; object-fit: cover;">
+        {% endif %}
+        <div>
+            <h3>{{ car.year }} {{ car.make }} {{ car.model }}</h3>
+            <p>Price: ${{ car.price }}</p>
+            <p>Mileage: {{ car.mileage }} miles</p>
+            <p>Fuel: {{ car.fuel_type }}</p>
+            <a href="{% url 'car_detail' car.pk %}" class="btn">View Details</a>
+            {% if user.is_authenticated %}
+            <button class="btn" onclick="contactDealer({{ car.pk }})">Contact Dealer</button>
+            {% endif %}
+        </div>
+    </div>
+    {% empty %}
+    <p>No cars available.</p>
+    {% endfor %}
+</div>
+
+<script>
+function contactDealer(carId) {
+    alert('Contact dealer for car ' + carId);
+}
+</script>
+{% endblock %}

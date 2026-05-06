@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Car Dealership{% endblock %}</title>
+    <style>
+        body { font-family: Arial, sans-serif; background-color: white; margin: 0; padding: 0; }
+        .navbar { background-color: #333; color: white; padding: 10px; }
+        .navbar a { color: white; text-decoration: none; margin-right: 20px; }
+        .container { width: 80%; margin: 0 auto; padding: 20px; }
+        h1 { color: #333; }
+        .btn { background-color: #4CAF50; color: white; padding: 10px 20px; border: none; cursor: pointer; text-decoration: none; display: inline-block; margin: 5px; }
+        .btn:hover { background-color: #45a049; }
+        .card { border: 1px solid #ddd; padding: 10px; margin: 10px 0; background-color: #f9f9f9; }
+        .card img { max-width: 100%; height: auto; }
+        table { width: 100%; border-collapse: collapse; }
+        table, th, td { border: 1px solid #ddd; }
+        th, td { padding: 8px; text-align: left; }
+        .form-group { margin-bottom: 15px; }
+        .form-control { width: 100%; padding: 8px; }
+    </style>
+</head>
+<body>
+    <div class="navbar">
+        <a href="{% url 'home' %}">Home</a>
+        {% if user.is_authenticated %}
+            <a href="{% url 'car_list' %}">Manage Cars</a>
+            <a href="{% url 'customer_list' %}">Customers</a>
+            <a href="{% url 'sale_list' %}">Sales</a>
+            <a href="{% url 'account_logout' %}">Logout</a>
+        {% else %}
+            <a href="{% url 'account_login' %}">Login</a>
+            <a href="{% url 'account_signup' %}">Sign Up</a>
+        {% endif %}
+    </div>
+    <div class="container">
+        {% block content %}{% endblock %}
+    </div>
+</body>
+</html>

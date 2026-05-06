@@ -1,0 +1,83 @@
+{% extends 'cars_app/base.html' %}
+{% load account %}
+
+{% block title %}Login - AutoLux{% endblock %}
+
+{% block content %}
+<div class="min-vh-100 d-flex align-items-center justify-content-center" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); padding: 20px;">
+    <div class="card shadow-lg" style="max-width: 450px; width: 100%; border-radius: 20px; border: none;">
+        <div class="card-body p-5">
+            <div class="text-center mb-4">
+                <h1 style="font-size: 2.5rem;">🚗</h1>
+                <h2 class="card-title fw-bold">Welcome to AutoLux</h2>
+                <p class="text-muted">Sign in to your account</p>
+            </div>
+
+            <form method="post" class="mb-4">
+                {% csrf_token %}
+                <div class="mb-3">
+                    <label for="id_login" class="form-label fw-bold">Email or Username</label>
+                    {{ form.login }}
+                </div>
+                <div class="mb-3">
+                    <label for="id_password" class="form-label fw-bold">Password</label>
+                    {{ form.password }}
+                </div>
+                <div class="mb-3 form-check">
+                    <input type="checkbox" class="form-check-input" id="rememberMe">
+                    <label class="form-check-label" for="rememberMe">Remember me</label>
+                </div>
+                {% if form.non_field_errors %}
+                <div class="alert alert-danger" role="alert">
+                    {{ form.non_field_errors }}
+                </div>
+                {% endif %}
+                <button type="submit" class="btn btn-primary w-100 py-2 fw-bold">Sign In</button>
+            </form>
+
+            <div class="d-grid gap-2 mb-4">
+                <button class="btn btn-light py-2 fw-bold" type="button" onclick="alert('Google Sign-in would be integrated here')">
+                    <i class="fab fa-google"></i> Sign in with Google
+                </button>
+                <button class="btn btn-light py-2 fw-bold" type="button" onclick="alert('Facebook Sign-in would be integrated here')">
+                    <i class="fab fa-facebook"></i> Sign in with Facebook
+                </button>
+            </div>
+
+            <p class="text-center text-muted">
+                Don't have an account? <a href="{% url 'account_signup' %}" class="text-decoration-none fw-bold" style="color: #667eea;">Sign up</a>
+            </p>
+        </div>
+    </div>
+</div>
+
+<style>
+    .form-control, .form-select {
+        border: 1px solid #ddd;
+        border-radius: 10px;
+        padding: 12px 15px;
+        font-size: 1rem;
+    }
+    .form-control:focus, .form-select:focus {
+        border-color: #667eea;
+        box-shadow: 0 0 0 0.2rem rgba(102, 126, 234, 0.25);
+    }
+    .btn-primary {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        border: none;
+        transition: all 0.3s;
+    }
+    .btn-primary:hover {
+        background: linear-gradient(135deg, #5a6fd8 0%, #6a4190 100%);
+        transform: translateY(-2px);
+        box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+    }
+    .btn-light {
+        transition: all 0.3s;
+    }
+    .btn-light:hover {
+        background-color: #f0f0f0 !important;
+        box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+    }
+</style>
+{% endblock %}

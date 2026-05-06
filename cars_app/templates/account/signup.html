@@ -1,0 +1,75 @@
+{% extends 'cars_app/base.html' %}
+{% load account %}
+
+{% block title %}Sign Up - AutoLux{% endblock %}
+
+{% block content %}
+<div class="min-vh-100 d-flex align-items-center justify-content-center" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); padding: 20px;">
+    <div class="card shadow-lg" style="max-width: 500px; width: 100%; border-radius: 20px; border: none;">
+        <div class="card-body p-5">
+            <div class="text-center mb-4">
+                <h1 style="font-size: 2.5rem;">🚗</h1>
+                <h2 class="card-title fw-bold">Create Your Account</h2>
+                <p class="text-muted">Join AutoLux and find your dream car</p>
+            </div>
+
+            <form method="post" class="mb-4">
+                {% csrf_token %}
+                <div class="mb-3">
+                    <label for="id_email" class="form-label fw-bold">Email Address</label>
+                    {{ form.email }}
+                    {% if form.email.errors %}<div class="text-danger small">{{ form.email.errors }}</div>{% endif %}
+                </div>
+                <div class="mb-3">
+                    <label for="id_username" class="form-label fw-bold">Username</label>
+                    {{ form.username }}
+                    {% if form.username.errors %}<div class="text-danger small">{{ form.username.errors }}</div>{% endif %}
+                </div>
+                <div class="mb-3">
+                    <label for="id_password1" class="form-label fw-bold">Password</label>
+                    {{ form.password1 }}
+                    {% if form.password1.errors %}<div class="text-danger small">{{ form.password1.errors }}</div>{% endif %}
+                </div>
+                <div class="mb-3">
+                    <label for="id_password2" class="form-label fw-bold">Confirm Password</label>
+                    {{ form.password2 }}
+                    {% if form.password2.errors %}<div class="text-danger small">{{ form.password2.errors }}</div>{% endif %}
+                </div>
+                {% if form.non_field_errors %}
+                <div class="alert alert-danger" role="alert">
+                    {{ form.non_field_errors }}
+                </div>
+                {% endif %}
+                <button type="submit" class="btn btn-primary w-100 py-2 fw-bold">Create Account</button>
+            </form>
+
+            <p class="text-center text-muted">
+                Already have an account? <a href="{% url 'account_login' %}" class="text-decoration-none fw-bold" style="color: #667eea;">Sign in</a>
+            </p>
+        </div>
+    </div>
+</div>
+
+<style>
+    .form-control, .form-select {
+        border: 1px solid #ddd;
+        border-radius: 10px;
+        padding: 12px 15px;
+        font-size: 1rem;
+    }
+    .form-control:focus, .form-select:focus {
+        border-color: #667eea;
+        box-shadow: 0 0 0 0.2rem rgba(102, 126, 234, 0.25);
+    }
+    .btn-primary {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        border: none;
+        transition: all 0.3s;
+    }
+    .btn-primary:hover {
+        background: linear-gradient(135deg, #5a6fd8 0%, #6a4190 100%);
+        transform: translateY(-2px);
+        box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+    }
+</style>
+{% endblock %}

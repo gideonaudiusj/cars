@@ -1,0 +1,32 @@
+{% extends 'cars_app/base.html' %}
+
+{% block title %}Cars - Car Dealership{% endblock %}
+
+{% block content %}
+<h1>Cars</h1>
+<a href="{% url 'car_create' %}" class="btn btn-primary mb-3">Add New Car</a>
+<table class="table">
+    <thead>
+        <tr>
+            <th>Make</th>
+            <th>Model</th>
+            <th>Year</th>
+            <th>Price</th>
+            <th>Quantity</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for car in cars %}
+        <tr>
+            <td>{{ car.make }}</td>
+            <td>{{ car.model }}</td>
+            <td>{{ car.year }}</td>
+            <td>${{ car.price }}</td>
+            <td>{{ car.quantity }}</td>
+            <td><a href="{% url 'car_detail' car.pk %}" class="btn btn-sm btn-info">View</a></td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% endblock %}

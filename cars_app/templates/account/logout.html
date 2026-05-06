@@ -1,0 +1,33 @@
+{% extends 'cars_app/base.html' %}
+
+{% block title %}Logout - AutoLux{% endblock %}
+
+{% block content %}
+<div class="min-vh-100 d-flex align-items-center justify-content-center" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); padding: 20px;">
+    <div class="card shadow-lg" style="max-width: 400px; width: 100%; border-radius: 20px; border: none;">
+        <div class="card-body p-5 text-center">
+            <h2 class="card-title fw-bold mb-3">Are you sure?</h2>
+            <p class="text-muted mb-4">You are about to sign out of your AutoLux account.</p>
+            
+            <form method="post" class="d-inline">
+                {% csrf_token %}
+                <button type="submit" class="btn btn-danger px-4 me-2">Yes, Sign Out</button>
+                <a href="{% url 'home' %}" class="btn btn-secondary px-4">Cancel</a>
+            </form>
+        </div>
+    </div>
+</div>
+
+<style>
+    .btn-danger {
+        background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+        border: none;
+        transition: all 0.3s;
+    }
+    .btn-danger:hover {
+        background: linear-gradient(135deg, #e77dde 0%, #e03d5a 100%);
+        transform: translateY(-2px);
+        box-shadow: 0 5px 15px rgba(245, 87, 108, 0.4);
+    }
+</style>
+{% endblock %}

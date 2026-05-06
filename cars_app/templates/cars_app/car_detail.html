@@ -1,0 +1,36 @@
+{% extends 'cars_app/base.html' %}
+{% load static %}
+
+{% block title %}{{ car }} - AutoLux{% endblock %}
+
+{% block content %}
+<h1>{{ car }}</h1>
+{% if car.image_urls and car.image_urls.0 %}
+<img src="{{ car.image_urls.0 }}" alt="{{ car }}" style="max-width: 100%; height: auto;">
+{% else %}
+<img src="{% static 'cars_app/images/car-placeholder.svg' %}" alt="{{ car }}" style="max-width: 100%; height: auto;">
+{% endif %}
+<p><strong>Price:</strong> ${{ car.price }}</p>
+<p><strong>Mileage:</strong> {{ car.mileage }} miles</p>
+<p><strong>Fuel Type:</strong> {{ car.fuel_type }}</p>
+<p><strong>Transmission:</strong> {{ car.transmission }}</p>
+<p><strong>Description:</strong> {{ car.description }}</p>
+<p><strong>Quantity:</strong> {{ car.quantity }}</p>
+<a href="{% url 'home' %}" class="btn">Back to Cars</a>
+{% if user.is_authenticated %}
+<button class="btn" onclick="buyNow({{ car.pk }})">Buy Now</button>
+<button class="btn" onclick="contactDealer({{ car.pk }})">Contact Dealer</button>
+{% endif %}
+
+<script>
+function buyNow(carId) {
+    if (confirm('Buy this car?')) {
+        alert('Purchase for car ' + carId);
+    }
+}
+
+function contactDealer(carId) {
+    alert('Contact for car ' + carId);
+}
+</script>
+{% endblock %}

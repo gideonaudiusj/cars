@@ -1,0 +1,28 @@
+{% extends 'cars_app/base.html' %}
+
+{% block title %}Sales - Car Dealership{% endblock %}
+
+{% block content %}
+<h1>Sales</h1>
+<a href="{% url 'sale_create' %}" class="btn btn-primary mb-3">Add New Sale</a>
+<table class="table">
+    <thead>
+        <tr>
+            <th>Car</th>
+            <th>Customer</th>
+            <th>Sale Date</th>
+            <th>Price Sold</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for sale in sales %}
+        <tr>
+            <td>{{ sale.car }}</td>
+            <td>{{ sale.customer }}</td>
+            <td>{{ sale.sale_date }}</td>
+            <td>${{ sale.price_sold }}</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% endblock %}

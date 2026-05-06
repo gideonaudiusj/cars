@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="800" viewBox="0 0 1200 800" fill="none">
+  <rect width="1200" height="800" rx="40" fill="#e9ecef"/>
+  <rect x="150" y="250" width="900" height="300" rx="32" fill="#dee2e6"/>
+  <path d="M300 520H900" stroke="#adb5bd" stroke-width="12" stroke-linecap="round"/>
+  <text x="600" y="420" text-anchor="middle" fill="#6c757d" font-family="Roboto, sans-serif" font-size="56">Vehicle Image</text>
+  <text x="600" y="490" text-anchor="middle" fill="#6c757d" font-family="Roboto, sans-serif" font-size="36">Add your photo to /static/cars_app/images/</text>
+</svg>
